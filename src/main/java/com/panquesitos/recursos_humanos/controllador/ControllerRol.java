@@ -25,4 +25,9 @@ import java.util.List;
         public List<Rol> listarRoles() {
             return rolService.listarRoles();
         }
+        // Buscar rol por ID
+        @GetMapping("/{id}")
+        public Rol buscarPorId(@PathVariable Long id) {
+            return rolService.buscarPorId(id);
+        }
     }

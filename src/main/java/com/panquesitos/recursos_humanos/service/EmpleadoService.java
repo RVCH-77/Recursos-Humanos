@@ -32,18 +32,7 @@ public class EmpleadoService {
         return empleadoRepository.save(empleado);
     }
 
-    // Cambiar contraseña de empleado
-    public Persona cambiarContrasena(Long idEmpleado, String nuevaContrasena) {
-        Optional<Persona> optionalEmpleado = empleadoRepository.findById(idEmpleado);
-        if (optionalEmpleado.isPresent()) {
-            Persona empleado = optionalEmpleado.get();
-            empleado.setContrasena(nuevaContrasena);
-            return empleadoRepository.save(empleado);
-        }
-        return null;
-    }
-
-    // Eliminar empleado
+ // Eliminar empleado
     public void eliminarEmpleado(Long id) {
         empleadoRepository.deleteById(id);
     }
@@ -68,23 +57,8 @@ public class EmpleadoService {
         return empleadoRepository.findByNumeroEmpleado(numeroEmpleado);
     }
 
-    // Buscar por usuario
-    public Persona buscarPorUsuario(String usuario) {
-        return empleadoRepository.findByUsuario(usuario);
-    }
 
-    // Buscar por rol
-    public List<Persona> buscarPorRol(Long idRol) {
-        return empleadoRepository.findByRol_IdRol(idRol);
-    }
 
-    // Login (buscar por usuario y contraseña)
-    public Optional<Persona> login(String usuario, String contrasena) {
-        Optional<Persona> persona = Optional.ofNullable(empleadoRepository.findByUsuario(usuario));
-        if (persona.isPresent() && persona.get().getContrasena().equals(contrasena)) {
-            return persona;
-        }
-        return Optional.empty();
-    }
+
 
 }

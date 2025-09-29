@@ -18,4 +18,9 @@ public class RolService {
     public List<Rol> listarRoles() {
         return rolRepository.findAll();
     }
+    //buscar rol por id
+    public Rol buscarPorId(Long id) {
+        return rolRepository.findById(id).orElse(null);
+    }
+
 }

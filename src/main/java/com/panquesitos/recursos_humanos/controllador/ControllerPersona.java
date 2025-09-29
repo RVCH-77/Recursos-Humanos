@@ -12,8 +12,6 @@ import java.util.Map;
 import java.util.Optional;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3001")
-
 
 @RequestMapping("/empleados")
 public class ControllerPersona {
@@ -33,9 +31,6 @@ public class ControllerPersona {
                     .body(Map.of("error", e.getMessage()));
         }
     }
-
-
-
     // Listar todos los empleados
     @GetMapping
     public List<Persona> listarEmpleados() {
@@ -60,23 +55,6 @@ public class ControllerPersona {
         return empleadoService.buscarPorNumeroEmpleado(numeroEmpleado);
     }
 
-    // Buscar por usuario
-    @GetMapping("/usuario/{usuario}")
-    public Persona buscarPorUsuario(@PathVariable String usuario) {
-        return empleadoService.buscarPorUsuario(usuario);
-    }
-
-    // Buscar por rol
-    @GetMapping("/rol/{idRol}")
-    public List<Persona> buscarPorRol(@PathVariable Long idRol) {
-        return empleadoService.buscarPorRol(idRol);
-    }
-
-    // Cambiar contraseña
-    @PutMapping("/{id}/cambiar-contrasena")
-    public Persona cambiarContrasena(@PathVariable Long id, @RequestBody String nuevaContrasena) {
-        return empleadoService.cambiarContrasena(id, nuevaContrasena);
-    }
 
     // Eliminar empleado
     @DeleteMapping("/{id}")
@@ -84,18 +62,6 @@ public class ControllerPersona {
         empleadoService.eliminarEmpleado(id);
     }
 
-    //Buscar por usuario y contraseña
-    @PostMapping("/login")
-    public ResponseEntity<Persona> login(@RequestBody Map<String, String> body) {
-        // Tomamos los valores del body; si no existe "usuario", usamos "username"
-        String usuario = body.getOrDefault("usuario", body.get("username"));
-        String contrasena = body.getOrDefault("contrasena", body.get("password"));
 
-        System.out.println("Usuario: " + usuario + ", Contraseña: " + contrasena);
-
-        Optional<Persona> op = empleadoService.login(usuario, contrasena);
-        return op.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
-    }
 
 }

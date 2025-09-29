@@ -18,8 +18,6 @@ public interface EmpleadoRepository extends JpaRepository<Persona, Long> {
     // Buscar por número de empleado
     Persona findByNumeroEmpleado(String numeroEmpleado);
 
-    // Buscar por usuario
-    Persona findByUsuario(String usuario);
 
     // Listar todos los empleados
     List<Persona> findAll();
@@ -30,13 +28,7 @@ public interface EmpleadoRepository extends JpaRepository<Persona, Long> {
     // Eliminar empleado (ya lo hereda JpaRepository, puedes usar deleteById)
     // void deleteById(Long id);
 
-    // Buscar por rol
-    List<Persona> findByRol_IdRol(Long idRol);
 
-    //Cambiar contraseña
-    Persona findByContrasena(String contrasena);
 
-    // Login
-    Persona findByUsuarioAndContrasena(String usuario, String contrasena);
 
 }
